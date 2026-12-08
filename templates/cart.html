@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Carrito | GameShop{% endblock %}
+{% block content %}<h1 class="section-title mb-4">Tu carrito</h1>
+{% if items %}<form method="post" action="{{ url_for('update_cart') }}"><div class="table-responsive"><table class="table table-dark table-borderless align-middle"><thead><tr><th>Producto</th><th>Precio</th><th style="width:130px">Cantidad</th><th>Subtotal</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.product.name }}</td><td>${{ '{:,.0f}'.format(item.product.price).replace(',', '.') }}</td><td><input class="form-control form-control-dark" type="number" min="0" max="{{ item.product.stock }}" name="qty_{{ item.product.id }}" value="{{ item.quantity }}"></td><td>${{ '{:,.0f}'.format(item.subtotal).replace(',', '.') }}</td></tr>{% endfor %}
+</tbody></table></div><button class="btn btn-outline-light">Actualizar carrito</button></form>
+<div class="text-end mt-4"><h3>Total: <span class="price">${{ '{:,.0f}'.format(total).replace(',', '.') }}</span></h3><a class="btn btn-neon btn-lg mt-2" href="{{ url_for('checkout') }}">Continuar al pedido</a></div>
+{% else %}<p class="text-secondary">Tu carrito está vacío.</p><a class="btn btn-neon" href="{{ url_for('catalog') }}">Ir al catálogo</a>{% endif %}{% endblock %}

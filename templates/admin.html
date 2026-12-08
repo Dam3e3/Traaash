@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Administración | GameShop{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><span class="eyebrow">CENTRO DE CONTROL</span><h1 class="section-title">Administración</h1></div><a class="btn btn-neon" href="{{ url_for('product_form') }}">+ Agregar producto</a></div>
+<h2 class="h4 mb-3">Inventario</h2><div class="table-responsive mb-5"><table class="table table-dark table-hover align-middle"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Condición</th><th>Acciones</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.category_name }}</td><td>${{ '{:,.0f}'.format(p.price).replace(',', '.') }}</td><td>{{ p.stock }}</td><td>{{ p.condition }}</td><td><a class="btn btn-sm btn-outline-info" href="{{ url_for('product_form', product_id=p.id) }}">Editar</a> <form class="d-inline" method="post" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('¿Retirar este producto del catálogo?')"><button class="btn btn-sm btn-outline-danger">Retirar</button></form></td></tr>{% else %}<tr><td colspan="6">No hay productos.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2 class="h4 mb-3">Pedidos recientes</h2><div class="table-responsive"><table class="table table-dark table-hover"><thead><tr><th>#</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.customer }}</td><td>${{ '{:,.0f}'.format(o.total).replace(',', '.') }}</td><td>{{ o.status }}</td><td><form method="post" action="{{ url_for('update_order_status', order_id=o.id) }}" class="d-flex gap-2"><select name="status" class="form-select form-select-sm form-control-dark">{% for s in ['Pendiente','Confirmado','Enviado','Entregado','Cancelado'] %}<option {% if o.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-sm btn-neon">Guardar</button></form></td></tr>{% else %}<tr><td colspan="5">Todavía no hay pedidos.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

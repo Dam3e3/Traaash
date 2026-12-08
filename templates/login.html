@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Ingresar | GameShop{% endblock %}
+{% block content %}<div class="form-panel mx-auto"><h1 class="section-title mb-4">Bienvenido de nuevo</h1><form method="post">
+<label class="form-label">Correo electrónico</label><input class="form-control form-control-dark mb-3" type="email" name="email" required>
+<label class="form-label">Contraseña</label><input class="form-control form-control-dark mb-4" type="password" name="password" required>
+<button class="btn btn-neon w-100">Ingresar</button></form><p class="text-secondary mt-3">¿No tienes cuenta? <a class="link-neon" href="{{ url_for('register') }}">Regístrate</a></p></div>{% endblock %}

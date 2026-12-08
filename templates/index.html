@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}GameShop | Inicio{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 rounded-4 mb-5">
+ <span class="eyebrow">EL UNIVERSO GAMER TE ESPERA</span>
+ <h1 class="display-4 fw-bold mt-2">Tu próxima partida<br><span class="neon-text">comienza aquí.</span></h1>
+ <p class="lead text-light-emphasis col-md-7">Consolas actuales, clásicos retro, mandos y accesorios para volver a jugar como antes o descubrir algo nuevo.</p>
+ <a class="btn btn-neon btn-lg mt-2" href="{{ url_for('catalog') }}">Explorar catálogo</a>
+</section>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="section-title">Productos destacados</h2><a href="{{ url_for('catalog') }}" class="link-neon">Ver todo →</a></div>
+<div class="row g-4">
+ {% for p in products %}<div class="col-6 col-md-4 col-lg-3">{% include '_product_card.html' %}</div>
+ {% else %}<p class="text-secondary">Todavía no hay productos. Cárgalos desde el panel administrativo.</p>{% endfor %}
+</div>
+{% endblock %}

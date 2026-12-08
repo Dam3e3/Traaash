@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Producto | Administración{% endblock %}
+{% block content %}<div class="form-panel mx-auto wide"><h1 class="section-title mb-4">{{ 'Editar producto' if product else 'Agregar producto' }}</h1>
+<form method="post">
+<div class="row g-3">
+<div class="col-md-8"><label class="form-label">Nombre</label><input class="form-control form-control-dark" name="name" required value="{{ product.name if product else '' }}"></div>
+<div class="col-md-4"><label class="form-label">Marca</label><input class="form-control form-control-dark" name="brand" value="{{ product.brand if product else '' }}"></div>
+<div class="col-12"><label class="form-label">Descripción</label><textarea class="form-control form-control-dark" name="description" rows="3">{{ product.description if product else '' }}</textarea></div>
+<div class="col-md-4"><label class="form-label">Categoría</label><select class="form-select form-control-dark" name="category_id" required>{% for c in categories %}<option value="{{ c.id }}" {% if product and product.category_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Condición</label><select class="form-select form-control-dark" name="condition">{% for s in ['Nuevo','Usado','Reacondicionado'] %}<option {% if product and product.condition==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><label class="form-label">Precio (COP)</label><input class="form-control form-control-dark" type="number" name="price" min="0" step="100" required value="{{ product.price if product else '' }}"></div>
+<div class="col-md-2"><label class="form-label">Stock</label><input class="form-control form-control-dark" type="number" name="stock" min="0" required value="{{ product.stock if product else '0' }}"></div>
+<div class="col-12"><label class="form-label">URL de imagen (opcional)</label><input class="form-control form-control-dark" name="image_url" value="{{ product.image_url if product else '' }}" placeholder="https://..."></div>
+<div class="col-12"><label class="form-label d-block">Compatibilidad</label><div class="row">{% for pl in platforms %}<div class="col-6 col-md-4"><label class="form-check"><input class="form-check-input" type="checkbox" name="platforms" value="{{ pl.id }}" {% if pl.id in selected %}checked{% endif %}><span class="form-check-label">{{ pl.name }}</span></label></div>{% endfor %}</div></div>
+</div><div class="d-flex gap-2 mt-4"><button class="btn btn-neon">Guardar producto</button><a class="btn btn-outline-light" href="{{ url_for('admin') }}">Cancelar</a></div>
+</form></div>{% endblock %}
